@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bawang Goreng Emas | Premium Crispy Shallots</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f0e68c;
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --gray-bg: #f9f7f3;
+      --shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--gray-bg);
+      color: var(--black);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 20px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    #cart-icon {
+      cursor: pointer;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #cart-icon:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .hero {
+      background: linear-gradient(rgba(10,10,10,0.85), rgba(10,10,10,0.9)), url('https://images.unsplash.com/photo-1606787620819-8bdf0c44c293?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+      text-align: center;
+      padding: 110px 20px 90px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.8rem;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+      letter-spacing: 0.5px;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      max-width: 720px;
+      margin: 0 auto 35px;
+      font-weight: 300;
+      opacity: 0.95;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--black);
+      padding: 13px 36px;
+      border-radius: 32px;
+      text-decoration: none;
+      font-weight: 600;
+      font-family: 'Montserrat', sans-serif;
+      transition: all 0.35s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 70px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      margin-bottom: 55px;
+      color: var(--black);
+      position: relative;
+    }
+
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 3px;
+      background: var(--gold);
+      margin: 18px auto;
+      border-radius: 2px;
+    }
+
+    /* Product Card */
+    .product-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.4s, box-shadow 0.4s;
+      text-align: center;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+    }
+
+    .product-image {
+      height: 320px;
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+    }
+
+    .product-image img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .product-info {
+      padding: 30px;
+    }
+
+    .product-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      margin-bottom: 14px;
+      color: var(--black);
+    }
+
+    .product-info p.description {
+      color: #555;
+      margin-bottom: 22px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .price {
+      font-size: 1.7rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin: 18px 0;
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Purchase Section */
+    .purchase-info {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+      margin-top: 30px;
+    }
+
+    .contact-card {
+      background: var(--white);
+      padding: 28px 20px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      flex: 1;
+      min-width: 220px;
+      max-width: 280px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .contact-card h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--black);
+      margin-bottom: 16px;
+      font-size: 1.45rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .contact-card p, .contact-card small {
+      margin: 8px 0;
+      color: #444;
+      font-size: 1.02rem;
+    }
+
+    .contact-card a.btn {
+      margin-top: 12px;
+      display: inline-block;
+    }
+
+    .shipping-note {
+      text-align: center;
+      margin-top: 35px;
+      color: #666;
+      font-style: italic;
+      font-size: 1.05rem;
+    }
+
+    /* Cart */
+    #cart {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 35px;
+      margin-top: 50px;
+      box-shadow: var(--shadow);
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      display: none;
+    }
+
+    #cart.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 1.05rem;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--black);
+      color: #bbb;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 90px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+      .hero p {
+        font-size: 1.1rem;
+      }
+      .btn {
+        padding: 11px 28px;
+        font-size: 1rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .contact-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Bawang<span>Emas</span></div>
+    <div id="cart-icon" onclick="toggleCart()">
+      <i class="fas fa-shopping-bag"></i>
+      Keranjang (<span id="cart-count">0</span>)
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Bawang Goreng Bima</h1>
+    <p>Dibuat dari bawang merah pilihan, digoreng perlahan hingga renyah sempurna — tanpa pengawet, 100% alami.</p>
+    <a href="#product" class="btn">Lihat Produk</a>
+  </section>
+
+  <div class="container">
+    <h2 class="section-title" id="product">Produk Unggulan</h2>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="https://i.ibb.co.com/8gDbPPm2/1761831673724.jpg" alt="1761831673724" border="0">
+      </div>
+      <div class="product-info">
+        <h2>Bawang Goreng Bima</h2>
+        <p class="description">Kemasan premium 100gr — renyah, gurih, dan tahan lama. Cocok untuk nasi liwet, sop, atau taburan mie.</p>
+        <div class="price">Rp 45.000</div>
+        <button class="btn" onclick="addToCart()">Tambah ke Keranjang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tempat Pembelian -->
+  <div class="container">
+    <h2 class="section-title">Tempat Pembelian</h2>
+    <div class="purchase-info">
+      <p style="text-align: center; max-width: 700px; margin: 0 auto 25px; font-size: 1.15rem; color: #333;">
+        Diproduksi secara artisanal di <strong>Bandung, Jawa Barat</strong> dengan bahan lokal terbaik dan proses higienis.
+      </p>
+      <div class="contact-cards">
+        <div class="contact-card">
+          <h3><i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp</h3>
+          <p><a href="https://wa.me/6282114734713?text=Halo%2C%20saya%20tertarik%20memesan%20Bawang%20Goreng%20Emas." target="_blank" class="btn" style="background:#25D366; color:white; text-decoration: none; font-size:1rem; padding:10px 20px;">Pesan Sekarang</a></p>
+          <small>+62 821-1473-4713</small>
+        </div>
+        <div class="contact-card">
+          <h3><i class="fas fa-map-marker-alt" style="color:var(--gold);"></i> Lokasi</h3>
+          <p>Jl. Bunga Nusa Indah No. <br>Unaaha, Sulawesi Tenggara<br>Indonesia</p>
+        </div>
+        <div class="contact-card">
+          <h3><i class="fas fa-clock" style="color:#555;"></i> Operasional</h3>
+          <p>Senin – Sabtu<br>08.00 – 17.00 WIB</p>
+        </div>
+      </div>
+      <p class="shipping-note">
+        📦 Pengiriman ke seluruh Indonesia via JNE, SiCepat, dan AnterAja.
+      </p>
+    </div>
+  </div>
+
+  <!-- Cart -->
+  <div id="cart">
+    <h3 style="text-align:center; margin-bottom:22px; color: var(--black); font-family: 'Playfair Display', serif;">Keranjang Belanja</h3>
+    <div id="cart-items"></div>
+    <p style="text-align: right; font-size: 1.35rem; margin-top: 18px; color: var(--gold); font-family: 'Playfair Display', serif;">
+      Total: <strong>Rp<span id="cart-total">0</span></strong>
+    </p>
+    <div style="text-align: center; margin-top: 25px;">
+      <button class="btn" onclick="checkout()" style="margin-right: 12px;">Checkout</button>
+      <button class="btn" style="background:#555; color:white;" onclick="clearCart()">Kosongkan</button>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 BawangEmas. Produk Rumahan Premium — Dibuat dengan Cinta & Rempah Asli Indonesia.<br>
+    Setiap kemasan adalah hasil kerja tangan penuh dedikasi.
+  </footer>
+
+  <script>
+    let cart = [];
+    const product = {
+      id: 1,
+      name: "Bawang Putih Goreng  (100gr)",
+      price: 45000,
+      image: "https://images.unsplash.com/photo-1626082927389-6cd68e7d1a7f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+    };
+
+    function addToCart() {
+      const existing = cart.find(item => item.id === product.id);
+      if (existing) {
+        existing.quantity++;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+      updateCart();
+      // Custom alert styling would require modal, but for simplicity:
+      alert('✅ Bawang Goreng Emas ditambahkan ke keranjang!');
+    }
+
+    function updateCart() {
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      
+      document.getElementById('cart-count').textContent = count;
+      document.getElementById('cart-total').textContent = total.toLocaleString('id-ID');
+
+      const cartItems = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p style="text-align:center; color:#777;">Keranjang kosong.</p>';
+      } else {
+        cartItems.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <span>${item.name} × ${item.quantity}</span>
+            <span>Rp${(item.price * item.quantity).toLocaleString('id-ID')}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function toggleCart() {
+      const cartEl = document.getElementById('cart');
+      cartEl.classList.toggle('active');
+    }
+
+    function clearCart() {
+      if (confirm('Yakin ingin mengosongkan keranjang?')) {
+        cart = [];
+        updateCart();
+      }
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert('Keranjang masih kosong!');
+        return;
+      }
+      const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const message = `Halo, saya ingin checkout pesanan Bawang Goreng Emas:\n\n` +
+                      cart.map(item => `- ${item.name} x${item.quantity}`).join('\n') +
+                      `\n\nTotal: Rp${total.toLocaleString('id-ID')}`;
+      const waUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(message)}`;
+      if (confirm(`✨ Terima kasih telah memilih BawangEmas!\n\nTotal: Rp${total.toLocaleString('id-ID')}\n\nLanjutkan ke WhatsApp untuk konfirmasi?`)) {
+        window.open(waUrl, '_blank');
+        cart = [];
+        updateCart();
+        document.getElementById('cart').classList.remove('active');
+      }
+    }
+
+    updateCart();
+  </script>
+</body>
+</html>
